@@ -9,7 +9,7 @@
     {
       "field": "duration",
       "op": "lt",
-      "value": 60,
+      "value": 61,
       "action": "hide"
     }
   ]
