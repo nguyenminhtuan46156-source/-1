@@ -1,6 +1,16 @@
 {
-  "field": "duration",
-  "op": "lt",
-  "value": 60,
-  "action": "hide"
+  "id": "filter_by_duration_only",
+  "name": "按视频时长过滤",
+  "description": "仅根据视频时长进行屏蔽，无其他过滤条件",
+  "version": "1.0.0",
+  "author": "Custom",
+  "type": "feed",
+  "rules": [
+    {
+      "field": "duration",
+      "op": "lt",
+      "value": 60,
+      "action": "hide"
+    }
+  ]
 }
