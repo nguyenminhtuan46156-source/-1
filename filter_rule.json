@@ -1,17 +1,11 @@
 {
   "id": "anti_matrix_and_low_quality_v3",
-  "name": "高阶矩阵与低质视频精准净化插件",
-  "description": "基于BiliPai原生JSON规则引擎，整合标题过滤、UP主模糊匹配及多维低质量互动拦截。",
-  "version": "3.0.0",
+  "name": "矩阵号与低质视频净化插件（无标题过滤）",
+  "description": "基于UP主名称正则匹配及低互动数据拦截，不针对标题进行关键词屏蔽。",
+  "version": "3.1.0",
   "author": "Custom",
   "type": "feed",
   "rules": [
-    {
-      "field": "title",
-      "op": "regex",
-      "value": "震惊|惊呆|男默女泪|万万没想到|不看后悔|删前速看|偷偷告诉你|注意看|这个男人叫|一口气看完|AI合成|机器配音",
-      "action": "hide"
-    },
     {
       "field": "owner.name",
       "op": "regex",
@@ -24,22 +18,22 @@
           {
             "field": "stat.view",
             "op": "lt",
-            "value": 800
+            "value": 300
           },
           {
             "field": "stat.like",
             "op": "lt",
-            "value": 20
+            "value": 10
           },
           {
             "field": "stat.reply",
             "op": "lt",
-            "value": 5
+            "value": 2
           },
           {
             "field": "stat.danmaku",
             "op": "lt",
-            "value": 10
+            "value": 3
           }
         ]
       },
