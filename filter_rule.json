@@ -1,43 +1,6 @@
 {
-  "id": "anti_matrix_and_low_quality_v3",
-  "name": "矩阵号与低质视频净化插件（无标题过滤）",
-  "description": "基于UP主名称正则匹配及低互动数据拦截，不针对标题进行关键词屏蔽。",
-  "version": "3.1.0",
-  "author": "Custom",
-  "type": "feed",
-  "rules": [
-    {
-      "field": "owner.name",
-      "op": "regex",
-      "value": "切片|录播|代发|搬运|(剪辑|影视|解说|优选|好物|日常)\\d{3,}$",
-      "action": "hide"
-    },
-    {
-      "condition": {
-        "or": [
-          {
-            "field": "stat.view",
-            "op": "lt",
-            "value": 300
-          },
-          {
-            "field": "stat.like",
-            "op": "lt",
-            "value": 10
-          },
-          {
-            "field": "stat.reply",
-            "op": "lt",
-            "value": 2
-          },
-          {
-            "field": "stat.danmaku",
-            "op": "lt",
-            "value": 3
-          }
-        ]
-      },
-      "action": "hide"
-    }
-  ]
+  "field": "duration",
+  "op": "lt",
+  "value": 60,
+  "action": "hide"
 }
